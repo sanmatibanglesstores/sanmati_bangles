@@ -1,4 +1,4 @@
-# Avani Jewellers & Sanmati Bangle Stores — Full-Stack E-Commerce
+# Sanmati Bangle Stores — Full-Stack E-Commerce
 
 **Address:** 75, Shubham Palace, Indore (M.P.)  
 **Contact:** Rohit Jain (9424565963), Dhirendra Jain (9407120329)  
