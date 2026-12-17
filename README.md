@@ -16,37 +16,9 @@ A mobile-first, production-ready MERN e-commerce storefront and admin panel buil
 
 ---
 
-## 2. Environment Variables
+--
 
-### Backend (`backend/.env`)
-Copy `backend/.env.example` to `backend/.env`:
-```env
-PORT=5000
-NODE_ENV=development
-MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/avani_jewellers?retryWrites=true&w=majority
-JWT_SECRET=replace_with_a_long_random_secret_key
-JWT_EXPIRES_IN=30d
-CLIENT_URL=http://localhost:5173
-
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-
-ADMIN_NAME=Rohit Jain
-ADMIN_PHONE=9424565963
-ADMIN_EMAIL=admin@avanijewellers.in
-ADMIN_PASSWORD=Admin@12345
-```
-
-### Frontend (`frontend/.env`)
-Copy `frontend/.env.example` to `frontend/.env`:
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
----
-
-## 3. Local Setup & Running
+## 2. Local Setup & Running
 
 ### 1) Install dependencies
 ```bash
@@ -79,7 +51,7 @@ npm run dev
 
 ---
 
-## 4. Deployment Guide
+## 3. Deployment Guide
 
 1. **MongoDB Atlas:** Create a free M0 cluster, allow network access (`0.0.0.0/0` for Render), and copy the connection string into `MONGO_URI`.
 2. **Cloudinary:** Create a free account and copy `Cloud Name`, `API Key`, and `API Secret` into `backend/.env`.
@@ -96,7 +68,7 @@ npm run dev
 
 ---
 
-## 5. API Endpoints Reference
+## 4. API Endpoints Reference
 
 All responses follow: `{ "success": true|false, "message": "...", "data": { ... } }`
 

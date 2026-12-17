@@ -39,11 +39,14 @@ const apiLimiter = rateLimit({
 });
 app.use('/api', apiLimiter);
 
-// Health check
+// Render runs behind a proxy: needed for correct client IPs (rate limiting)
+app.set('trust proxy', 1);
+
+// Health check (kept above the rate limiter so Render's checks never get blocked)
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
-    message: 'Avani Jewellers API is running',
+    message: 'API is running',
     data: { env: env.nodeEnv, timestamp: new Date().toISOString() },
   });
 });
