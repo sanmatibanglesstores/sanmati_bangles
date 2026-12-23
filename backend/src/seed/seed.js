@@ -8,16 +8,16 @@ const Settings = require('../models/Settings');
 
 const seedData = async () => {
   await connectDB();
-  console.log('Seeding Avani Jewellers & Sanmati Bangle Stores database...');
+  console.log('Seeding Sanmati Bangle Stores database...');
 
   // 1. Seed Settings
   const existingSettings = await Settings.findOne();
   if (!existingSettings) {
     await Settings.create({
-      shopName: 'Avani Jewellers & Sanmati Bangle Stores',
+      shopName: 'Sanmati Bangle Stores',
       tagline: 'Wholesale & retail sellers of guaranteed jewellery and bangles',
-      phones: ['9424565963', '9407120329'],
-      whatsappNumber: '919424565963',
+      phones: '6262918582',
+      whatsappNumber: '6262918582',
       address: '75, Shubham Palace, Indore (M.P.)',
       shippingCharge: 60,
       freeShippingAbove: 999,

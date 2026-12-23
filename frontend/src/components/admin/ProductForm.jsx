@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
-import toast from 'react-hot-toast';
+// import toast from 'react-hot-toast';
 import Input from '../common/Input';
 import Button from '../common/Button';
 import ImageUploader from '../common/ImageUploader';
-import BackgroundRemover from './BackgroundRemover';
+// import BackgroundRemover from './BackgroundRemover';
 
 const MATERIAL_SUGGESTIONS = ['Gota Chandi', 'Lac & Gota Chandi', 'Glass', 'Metal / Brass', 'Alloy & Pearl', 'Velvet & Stone'];
 
@@ -27,8 +27,9 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading = 
   const [existingImages, setExistingImages] = useState(initialData?.images || []);
   const [newFiles, setNewFiles] = useState([]);
   const [newImagesMeta, setNewImagesMeta] = useState([]);
-  const [pendingQueue, setPendingQueue] = useState([]);
-  const [replacingExistingIdx, setReplacingExistingIdx] = useState(null);
+  // Background removal disabled for faster uploads:
+  // const [pendingQueue, setPendingQueue] = useState([]);
+  // const [replacingExistingIdx, setReplacingExistingIdx] = useState(null);
 
   const selectedCategoryObj = categories.find((c) => c._id === category);
   const categoryBgColor =
@@ -86,6 +87,7 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading = 
     onSubmit(formData);
   };
 
+  /* Background removal logic commented out for faster uploads
   const handleExistingBgRemove = async (idx) => {
     const targetImg = existingImages[idx];
     if (!targetImg?.url) return;
@@ -124,6 +126,7 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading = 
     ]);
     setPendingQueue([]);
   };
+  */
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -327,8 +330,11 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading = 
           newFiles={newFiles}
           backgroundColor={categoryBgColor}
           onAddFiles={(files) => {
-            setReplacingExistingIdx(null);
-            setPendingQueue(files);
+            setNewFiles((prev) => [...prev, ...files]);
+            setNewImagesMeta((prev) => [
+              ...prev,
+              ...files.map(() => ({ isBackgroundRemoved: false, originalUrl: '' })),
+            ]);
           }}
           onRemoveExisting={(idx) =>
             setExistingImages((prev) => prev.filter((_, i) => i !== idx))
@@ -337,10 +343,11 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading = 
             setNewFiles((prev) => prev.filter((_, i) => i !== idx));
             setNewImagesMeta((prev) => prev.filter((_, i) => i !== idx));
           }}
-          onRemoveBackgroundExisting={handleExistingBgRemove}
+          // onRemoveBackgroundExisting={handleExistingBgRemove}
         />
       </div>
 
+      {/* BackgroundRemover disabled for faster uploads
       <BackgroundRemover
         isOpen={pendingQueue.length > 0}
         files={pendingQueue}
@@ -351,6 +358,7 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading = 
           setReplacingExistingIdx(null);
         }}
       />
+      */}
 
       <Button type="submit" loading={loading} size="lg" className="w-full sm:w-auto">
         {initialData ? 'Update Product' : 'Save & Publish Product'}
